@@ -7,7 +7,7 @@ import { DOCUMENT } from '@angular/common';
  * New phrase: printf '%s' 'new phrase in lower case' | sha256sum
  * Keep it the same in the Pohl and the precession module.
  */
-const DEV_PHRASE_SHA256 = '6cf78efdab5bd209b626c345745c54b7a908a54cd941e4de28a8345f1cffe720';
+const DEV_PHRASE_SHA256 = '76a796208b71779c0331e79e8ac17df979c7d2c5bd10b491c94bd1e16d422088';
 
 export async function sha256Hex(text: string): Promise<string> {
     const digest = await globalThis.crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));

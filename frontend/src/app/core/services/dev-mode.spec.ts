@@ -7,7 +7,7 @@ import { DevModeService, matchesDevPhrase, sha256Hex } from './dev-mode';
 describe('dev-mode pass-phrase', () => {
     it('hashes with SHA-256', async () => {
         expect(await sha256Hex('abc'))
-            .toBe('76a796208b71779c0331e79e8ac17df979c7d2c5bd10b491c94bd1e16d422088');
+            .toBe('ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad');
     });
 
     it('rejects a wrong or empty phrase', async () => {
