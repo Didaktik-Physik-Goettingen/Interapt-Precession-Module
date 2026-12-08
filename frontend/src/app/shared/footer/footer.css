@@ -55,9 +55,20 @@ footer.visible {
     transform: none;
 }
 
+/* the address shown in full, so it can be copied where mailto: opens nothing (lab PCs) */
+.footer-feedback {
+    font-weight: normal;
+    overflow-wrap: anywhere;
+}
+
 @media (max-width: 600px) {
     footer {
         padding: 0.5rem 1rem;
+    }
+
+    .footer-info {
+        flex-wrap: wrap;
+        gap: 0.25rem 2rem;
     }
 }
 

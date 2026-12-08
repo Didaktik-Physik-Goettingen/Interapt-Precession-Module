@@ -9,6 +9,8 @@ import { DOCUMENT } from '@angular/common';
  */
 const DEV_PHRASE_SHA256 = '76a796208b71779c0331e79e8ac17df979c7d2c5bd10b491c94bd1e16d422088';
 
+const DIALOG_ID = 'dev-phrase-dialog';
+
 export async function sha256Hex(text: string): Promise<string> {
     const digest = await globalThis.crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
     return Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, '0')).join('');
@@ -54,18 +56,100 @@ export class DevModeService {
                 this.setAndReload(win, false);
                 return;
             }
-            const input = win.prompt('Passphrase für den Entwicklermodus:');
-            if (input === null) return;
-            matchesDevPhrase(input).then(ok => {
-                if (ok) this.setAndReload(win, true);
-                else win.alert('Falsche Passphrase.');
-            });
+            this.openPhraseDialog(win);
         });
     }
 
     private setAndReload(win: Window, enabled: boolean) {
         win.sessionStorage.setItem(this.KEY, enabled ? 'true' : 'false');
         win.location.reload();
+    }
+
+    /**
+     * A small modal with a password field, so the phrase shows as dots (the
+     * browser's prompt() can't hide it). Plain DOM like the badge, to keep this
+     * file self-contained. Enter confirms, Esc or a click beside it cancels;
+     * a wrong phrase shows a message and clears the field.
+     */
+    private openPhraseDialog(win: Window) {
+        const doc = this.doc;
+        if (doc.getElementById(DIALOG_ID)) return;
+
+        const el = <K extends keyof HTMLElementTagNameMap>(tag: K, css: string[], text = '') => {
+            const node = doc.createElement(tag);
+            node.style.cssText = css.join(';');
+            if (text) node.textContent = text;
+            return node;
+        };
+        const font = 'font-family:system-ui,sans-serif';
+
+        const overlay = el('div', [
+            'position:fixed', 'inset:0', 'z-index:10000', 'background:rgba(0,0,0,0.45)',
+            'display:flex', 'align-items:center', 'justify-content:center',
+        ]);
+        overlay.id = DIALOG_ID;
+
+        const box = el('div', [
+            'background:#fff', 'color:#111', 'padding:20px 22px', 'border-radius:8px',
+            'box-shadow:0 8px 30px rgba(0,0,0,0.3)', 'width:min(320px,90vw)', font,
+            'text-align:left', 'line-height:1.4', 'letter-spacing:normal', 'hyphens:none',   // not the page's justified text
+        ]);
+        box.setAttribute('role', 'dialog');
+        box.setAttribute('aria-modal', 'true');
+        box.setAttribute('aria-labelledby', `${DIALOG_ID}-label`);
+
+        const label = el('label', ['display:block', 'font-weight:600', 'margin-bottom:8px'],
+            'Passphrase für den Entwicklermodus');
+        label.id = `${DIALOG_ID}-label`;
+        label.htmlFor = `${DIALOG_ID}-input`;
+
+        const input = el('input', [
+            'box-sizing:border-box', 'width:100%', 'padding:6px 8px', 'font-size:15px',
+            'border:1px solid #888', 'border-radius:4px', font,
+        ]);
+        input.id = `${DIALOG_ID}-input`;
+        input.type = 'password';
+        input.autocomplete = 'off';
+        input.setAttribute('data-lpignore', 'true');   // keep password managers out
+        input.setAttribute('data-1p-ignore', '');
+
+        const error = el('p', ['color:#b91c1c', 'font-size:13px', 'margin:6px 0 0', 'min-height:1.4em']);
+        error.setAttribute('role', 'alert');
+
+        const buttons = el('div', ['display:flex', 'justify-content:flex-end', 'gap:8px', 'margin-top:12px']);
+        const btnCss = ['padding:5px 14px', 'border-radius:4px', 'cursor:pointer', 'font-size:14px', font];
+        const cancel = el('button', [...btnCss, 'background:#fff', 'border:1px solid #888', 'color:#111'], 'Abbrechen');
+        const ok = el('button', [...btnCss, 'background:#f59e0b', 'border:1px solid #d97706', 'color:#000', 'font-weight:600'], 'OK');
+        cancel.type = ok.type = 'button';
+        buttons.append(cancel, ok);
+
+        box.append(label, input, error, buttons);
+        overlay.append(box);
+
+        const close = () => overlay.remove();
+        const submit = () => {
+            matchesDevPhrase(input.value).then(matches => {
+                if (matches) {
+                    this.setAndReload(win, true);
+                    return;
+                }
+                error.textContent = 'Falsche Passphrase.';
+                input.value = '';
+                input.focus();
+            });
+        };
+
+        ok.addEventListener('click', submit);
+        cancel.addEventListener('click', close);
+        overlay.addEventListener('click', e => { if (e.target === overlay) close(); });
+        overlay.addEventListener('keydown', e => {
+            if (e.key === 'Enter') { e.preventDefault(); submit(); }
+            if (e.key === 'Escape') { e.preventDefault(); close(); }
+            e.stopPropagation();   // keep the page's own shortcuts out while typing
+        });
+
+        doc.body.append(overlay);
+        input.focus();
     }
 
     private addBadge() {

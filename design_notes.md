@@ -53,6 +53,7 @@ Versuch 4 *Kreiselpräzession* (Grundpraktikum Experimentalphysik I). In the lab
 | **A fourth design: Barbie** (Carlo, 2026-12-04; the portal's `design_notes.md` has the reasons) | CVC's layout in pink, almost all tokens (`styles_design_barbie.css`: the blues mapped to pinks, blush surfaces, berry text, pill buttons, the way on filled pink). Components: the nav's line and current row in deep pink (nav-bar), room for the select's longer name (header). Light only; meaning colours, figures and simulations unchanged. |
 | **Never spoil the Auswertung** | The slope of ω_N vs. ω_R is I₃/I₁ for a fast gyroscope (Auswertung 5), and the moments of inertia are to be compared. No text, readout, preset or fit gives either, not even numerically: the sim reports no moments of inertia, there is no T_N readout, the cones show I₁/I₃ only geometrically. Segment 6 says only that ω_N ∝ ω_R and that the slope is dimensionless. |
 | **Dev mode behind a pass-phrase** (Carlo, 2026-12-07; same in Pohl, whose `design_notes.md` section 2 has the reasons) | Shift+Alt+D asks for the phrase; only its SHA-256 hash is in the code; `sessionStorage.devMode` set by hand still works. `dev-mode.ts` and its spec are copies of Pohl's. |
+| **Feedback address in the footer** (Carlo, 2026-12-08; same in Pohl, whose `design_notes.md` section 2 has the reasons) | `FEEDBACK_MAIL` in `shared/footer/footer.ts`; the mail link fills in module, page and build. The footer is Pohl's but for `MODULE_TITLE`. |
 
 ### Learning path
 
