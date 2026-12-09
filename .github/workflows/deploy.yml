@@ -61,7 +61,7 @@ jobs:
 
       # ── Step 3b: Fetch the Unity simulation ───────────────────────────────
       # The sim build (~18 MB) is not in this repo. sim.version names a release
-      # of the simulation repo; the script downloads its ModuleWeb.zip into
+      # of the simulation repo; the script downloads its PrecessionWeb.zip into
       # frontend/public/sim/, and ng build copies it to <base>/sim/ like any
       # other asset — so it is part of the upload below, and the mirror's
       # --delete doesn't remove it. If the release doesn't exist, the job stops

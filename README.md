@@ -309,54 +309,54 @@ Every panel has the page's sliders in the first row, switches (only for helpers)
 
 #### Updating the simulation
 
-The simulation build is not in this repo. `sim.version` names a release of the simulation repo, and `npm run fetch-sim` (also run by the deploy) downloads its `ModuleWeb.zip`. A new simulation version therefore goes through a release. The commands assume that both repos sit next to each other; to get the simulation repo there (from the folder that contains `ilias-precession-module`):
+The simulation build is not in this repo. `sim.version` names a release of the simulation repo (`interapt-unity-simulations`, one Unity project for the Unity simulations of all modules; on GitHub still `Ilias-Precession-Module-Simulation`), and `npm run fetch-sim` (also run by the deploy) downloads its `PrecessionWeb.zip` (`ModuleWeb.zip` for the releases up to `module-sim-v1.4.0`). A new simulation version therefore goes through a release. The commands assume that both repos sit next to each other; to get the simulation repo there (from the folder that contains `interapt-precession-module`):
 
 ```bash
-git clone https://github.com/CVC97/Ilias-Precession-Module-Simulation.git ilias-precession-simulation
+git clone https://github.com/CVC97/Ilias-Precession-Module-Simulation.git interapt-unity-simulations
 ```
 
-**When is this needed?** Only when something in the simulation repo changed (C# scripts, scene, assets). Changes in this repo alone, e.g. the control panel (`sim-panel/`) or the presets (`sim-presets.ts`), need no new build: commit and deploy as usual (step 7).
+**When is this needed?** Only when something the precession build uses changed in the simulation repo (C# scripts, scene, assets in `Assets/Precession` or `Assets/Shared`). Changes in this repo alone, e.g. the control panel (`sim-panel/`) or the presets (`sim-presets.ts`), need no new build: commit and deploy as usual (step 7).
 
-In the examples the new version is `module-sim-v1.2.0`; count up from the tag in `sim.version`.
+In the examples the new version is `precession-sim-v1.5.0`; count up from the tag in `sim.version` (the tags were `module-sim-v*` up to v1.4.0).
 
-**1. Build in Unity** (simulation repo, `master`): *File → Build Profiles → Web - Module - Release → Build*, output folder `Builds/ModuleWeb`. Counting up the version in *Project Settings → Player → Version* helps to tell builds apart; the module itself only goes by the release tag.
+**1. Build in Unity** (simulation repo, `master`): menu *Precession → Build web version* (profile *Web - Precession - Release*), output folder `Builds/PrecessionWeb`. Counting up the version in *Project Settings → Player → Version* helps to tell builds apart; the module itself only goes by the release tag.
 
-**2. Pack** the build into `Builds/ModuleWeb.zip` (the file the release needs):
+**2. Pack** the build into `Builds/PrecessionWeb.zip` (the file the release needs):
 
 ```bash
-cd ../ilias-precession-simulation
-Tools/package-module-build.sh
+cd ../interapt-unity-simulations
+Tools/package-web-build.sh Precession
 ```
 
 **3. Try it in the module** before releasing it. Pass the zip's path: without it, fetch-sim installs the release named in `sim.version`, i.e. the old build. (A relative path counts from where you type it.)
 
 ```bash
-cd ../ilias-precession-module/frontend
-npm run fetch-sim -- ../../ilias-precession-simulation/Builds/ModuleWeb.zip
+cd ../interapt-precession-module/frontend
+npm run fetch-sim -- ../../interapt-unity-simulations/Builds/PrecessionWeb.zip
 npx ng serve
 ```
 
 **4. Commit, tag and push** the simulation repo (stop `ng serve` with Ctrl+C first):
 
 ```bash
-cd ../../ilias-precession-simulation
+cd ../../interapt-unity-simulations
 git add -A
 git commit -m "…"
-git tag module-sim-v1.2.0
-git push origin master module-sim-v1.2.0
+git tag precession-sim-v1.5.0
+git push origin master precession-sim-v1.5.0
 ```
 
-**5. Upload the build to the release** of that tag: on GitHub *Ilias-Precession-Module-Simulation → Releases → Draft a new release*, choose the tag `module-sim-v1.2.0`, attach `Builds/ModuleWeb.zip` (the file name must stay `ModuleWeb.zip`), *Publish release*.
+**5. Upload the build to the release** of that tag: on GitHub *Ilias-Precession-Module-Simulation → Releases → Draft a new release*, choose the tag `precession-sim-v1.5.0`, attach `Builds/PrecessionWeb.zip` (the file name must stay `PrecessionWeb.zip`), *Publish release*.
 
 **6. Pin the release in the module** and check that it downloads. First write the new tag into `sim.version`, otherwise fetch-sim fetches the old release:
 
 ```bash
-cd ../ilias-precession-module
-echo module-sim-v1.2.0 > sim.version
+cd ../interapt-precession-module
+echo precession-sim-v1.5.0 > sim.version
 bash tools/fetch-sim.sh          # same as npm run fetch-sim in frontend/
 ```
 
-It should end with `Simulation module-sim-v1.2.0 → frontend/public/sim`. A `404` means the release or its `ModuleWeb.zip` is missing (step 5).
+It should end with `Simulation precession-sim-v1.5.0 → frontend/public/sim`. A `404` means the release or its `PrecessionWeb.zip` is missing (step 5).
 
 **7. Commit and push to `master`** in the module (or merge your branch into `master`, see *Deploying to the Server*):
 

@@ -86,7 +86,7 @@ The order follows the physics, not the lab (which starts with the pendulum).
 
 ### Two builds in one repo
 
-The simulation repo has the **original** sim (GitHub Pages, tags `sim-v*`, a heavy top on a tip, `WebBridge` with `SetTheta0`/`SetPhiDot0`/`SetShowTorque`) and the **module build** (same `master`, scene `Assets/Module/ModuleScene.unity`, build profile *Web - Module - Release*, `ModuleWebBridge`, tags `module-sim-v*`). The module uses only the module build; the original's names don't exist there.
+The simulation repo had the **original** sim (GitHub Pages, tags `sim-v*`, a heavy top on a tip, `WebBridge` with `SetTheta0`/`SetPhiDot0`/`SetShowTorque`) and the **module build** (same `master`, `ModuleWebBridge`, tags `module-sim-v*`). The module uses only the module build; the original's names don't exist there. Since 2026-12-09 the repo (`interapt-unity-simulations`) holds the Unity simulations of all modules: the module build is the precession simulation (scene `Assets/Precession/PrecessionScene.unity`, build profile *Web - Precession - Release*, tags `precession-sim-v*`, release file `PrecessionWeb.zip`), and the original is frozen (its Pages site stays up, its source is in the history).
 
 The module build has two apparatus, chosen by the page: `lab` (the lab gyroscope with counterweight and add-on weight in the notch, r = 0.27 m) and `top` (a simple top, disk on an axle, tip on a tower). It has no Unity UI: the page provides all controls. From `module-sim-v1.4.0` it also has the **assembly mode** (Melissa Atik's game, merged from her fork into the sim repo's `master`), started by the page's preset. Opened directly, without a page, the build starts in the game with its own Unity panel; embedded it never does (`window.parent !== window`).
 
