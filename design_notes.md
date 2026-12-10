@@ -184,6 +184,10 @@ To adapt: the message `source` names, the state fields and commands (`SimState`,
 
 Design the presets page by page *before* the code: one target, the fewest controls and helpers, the matching page text, the gate. That was the most valuable step.
 
+**The diffusion module** (`../interapt-diffusion-module/`, 2026-12-10) was built from a copy of this module's files, with a canvas simulation in place of `SimEmbed`/`SimPanel` and the same panel rules. The shared files now exist in three modules (Pohl's `design_notes.md`, section 8): a change to one goes to all three.
+
+**The inertia module** (`../interapt-inertia-module/`, 2026-12-10) took this module's `SimEmbed`, `SimPanel`, `SimGateService` and `fetch-sim.sh` for its own Unity simulation (`Assets/Inertia/` in the simulations repo), with its own source names (`inertia-module` / `inertia-sim`), commands and presets, on the diffusion module's frame. The shared files now exist in four modules.
+
 
 ## 9 Conventions for extending the module
 

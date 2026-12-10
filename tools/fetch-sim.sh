@@ -15,7 +15,7 @@ ZIP=${1:-}
 if [ -n "$ZIP" ] && [ "${ZIP#/}" = "$ZIP" ]; then ZIP="${INIT_CWD:-$PWD}/$ZIP"; fi
 
 cd "$(dirname "$0")/.."
-REPO=CVC97/Ilias-Precession-Module-Simulation
+REPO=CVC97/Interapt-Unity-Simulations
 DEST=frontend/public/sim
 TMP=$(mktemp -d)
 trap 'rm -rf "$TMP"' EXIT
