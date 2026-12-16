@@ -8,13 +8,13 @@
 	<link rel="icon" type="image/x-icon" href="assets/icons/precession_icon.svg">
 
 	<!-- design and light/dark before the first paint (no flash); the rule as in ThemeService (theme.ts) and the
-	     portal's design.js: dark only in a design that has it -->
+	     portal's design.js: dark where the design has it, always in a dark-only one (Vibe) -->
 	<script>
 		try {
-			var designs = { m: { dark: false }, classic: { dark: false }, barbie: { dark: false } };
+			var designs = { m: { dark: false }, classic: { dark: false }, barbie: { dark: false }, vibe: { dark: false, onlyDark: true } };
 			var design = localStorage.getItem('design');
 			if (designs[design]) document.documentElement.setAttribute('data-design', design);
-			if (localStorage.getItem('theme') === 'dark' && !(designs[design] && !designs[design].dark)) {
+			if ((designs[design] && designs[design].onlyDark) || (localStorage.getItem('theme') === 'dark' && !(designs[design] && !designs[design].dark))) {
 				document.documentElement.setAttribute('data-theme', 'dark');
 			}
 		} catch (e) { /* storage blocked: CVC, light */ }

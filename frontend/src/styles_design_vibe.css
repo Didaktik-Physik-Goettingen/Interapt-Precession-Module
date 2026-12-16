@@ -1,0 +1,244 @@
+/* Design "Vibe": CVC's layout as a chatbot would style it when asked for "a modern, clean look", the look of a
+   vibe-coded page (a Tailwind starter, shipped as it came). Dark only: a near-black slate page with violet, cyan and
+   fuchsia glow blobs behind it, a dark glass header with the title as gradient text and one glowing line below,
+   frosted-glass boxes with big round corners, h1 as gradient text with a ✨, pill buttons with the way on filled
+   indigo → violet → fuchsia and glowing, Inter, slate greys, cyan glossary links, violet focus rings.
+   What stays: the colours that carry meaning (tests yellow, target purple, marks, right/wrong feedback, the lamp
+   boxes' orange), the figures and the simulations; their headings (.h1-test, .h1-target) keep their colour.
+
+   ThemeService (and index.html's script) set data-theme="dark" for Vibe always (onlyDark): every dark rule written
+   for CVC applies, so the simulations, figures and components need nothing of their own; this file adds Vibe's
+   colours and shapes on top. The Unity simulations get ?theme=dark (sim-embed, via isDarkMode).
+
+   Contrast on the page (slate-950) and boxes (slate-900): text slate-100 16:1, muted slate-400 7:1, links violet-400
+   6.6:1, glossary links cyan-300 12:1, the gradient text's 400 stops 6–7.6:1; white on the buttons' 600 gradient
+   4.7:1 at its lightest stop (fuchsia-600); the control fill (Auswerten, slider thumbs) violet-400 with dark text
+   7.4:1, and as text on hover 6.6:1.
+
+   Tokens first; everything is under [data-design="vibe"], so the other designs are untouched. Components:
+   :host-context([data-design="vibe"]) blocks in header, nav-bar and home. Kept in sync with the Pohl module
+   (design_notes.md, section 8); the portal's assets/design-vibe.css is the same design. */
+
+[data-design="vibe"] {
+    color-scheme: dark;
+
+    --v-indigo: #4f46e5;          /* indigo-600: the buttons' gradient, white text on it */
+    --v-violet: #7c3aed;          /* violet-600 */
+    --v-fuchsia: #c026d3;         /* fuchsia-600 */
+    --v-gradient: linear-gradient(135deg, var(--v-indigo) 0%, var(--v-violet) 50%, var(--v-fuchsia) 100%);
+    --v-gradient-text: linear-gradient(90deg, #818cf8 0%, #c084fc 50%, #f472b6 100%);   /* 400s, on dark */
+    --v-glow: rgba(139, 92, 246, 0.45);
+    --v-glass: rgba(15, 23, 42, 0.6);           /* slate-900, see-through: only boxes on the page, never dialogs */
+    --v-edge: rgba(255, 255, 255, 0.08);
+    --v-ring: rgba(139, 92, 246, 0.35);
+    --v-slate-950: #020617;
+    --v-slate-400: #94a3b8;
+    --v-slate-100: #f1f5f9;
+
+    --uni-blau-1: #6366f1;        /* indigo-500 */
+    --uni-blau-2: #a78bfa;        /* violet-400: links */
+    --uni-blau-3: #8b5cf6;        /* violet-500: focus, accents */
+    --uni-blau-4: #a78bfa;
+    --sky-blue: #c4b5fd;          /* the links' hover edge */
+
+    --font-body: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --line-height-body: 1.8;
+    --text-align-body: left;
+    --header-lines-height: 2px;   /* one glowing line instead of three stripes: the sticky nav starts below it */
+
+    --bg-primary: #070b1a;        /* nav, under the glass */
+    --bg-secondary: var(--v-slate-950);
+    --bg-main: var(--v-slate-950);
+    --card-bg: #0f172a;           /* solid: dialogs and overlays sit on it */
+    --bg-footer: rgba(2, 6, 23, 0.7);
+    --border-color: var(--v-edge);
+    --border-soft: rgba(255, 255, 255, 0.12);
+    --shadow-color: rgba(0, 0, 0, 0.5);
+
+    --text-primary: var(--v-slate-100);
+    --text-secondary: var(--v-slate-400);
+    --text-muted: var(--v-slate-400);
+
+    --surface-option: rgba(139, 92, 246, 0.08);
+    --surface-option-hover: rgba(139, 92, 246, 0.14);
+    --surface-info: rgba(139, 92, 246, 0.10);
+    --surface-info-hover: rgba(139, 92, 246, 0.18);
+    --surface-disabled: rgba(15, 23, 42, 0.4);
+    --surface-disabled-option: rgba(255, 255, 255, 0.04);
+    --quiet-fill-hover: rgba(255, 255, 255, 0.06);
+
+    --button-color: rgba(255, 255, 255, 0.04);
+    --button-color-hover: rgba(255, 255, 255, 0.09);
+    --button-border-color: rgba(255, 255, 255, 0.15);
+    --button-text-color: var(--v-slate-100);
+    --button-text-color-hover: var(--v-slate-100);
+    --control-fill: #a78bfa;      /* violet-400: also text on hover (Auswerten), so light, with dark text on it */
+    --control-text: var(--v-slate-950);
+    --switch-on: var(--uni-blau-3);
+
+    --glossary-link-color: #67e8f9;           /* cyan-300, the design's second accent */
+    --glossary-link-color-hover: #a5f3fc;
+    --mark-pending-bg: rgba(139, 92, 246, 0.4);
+    --row-edge: rgba(167, 139, 250, 0.4);
+    --rail-locked: rgba(148, 163, 184, 0.25);
+}
+
+/* the glow blobs: big, faint radial gradients that stay put while the page scrolls; main lets them through */
+[data-design="vibe"] body {
+    font-feature-settings: 'cv11', 'ss01';
+    background:
+        radial-gradient(55rem 35rem at 0% -10%, rgba(124, 58, 237, 0.28), transparent 60%),
+        radial-gradient(45rem 30rem at 100% 5%, rgba(34, 211, 238, 0.12), transparent 60%),
+        radial-gradient(45rem 30rem at 50% 115%, rgba(192, 38, 211, 0.18), transparent 60%),
+        var(--v-slate-950);
+    background-attachment: fixed;
+}
+
+[data-design="vibe"] main {
+    background: transparent;
+}
+
+[data-design="vibe"] ::selection {
+    color: #ffffff;
+    background: rgba(139, 92, 246, 0.6);
+}
+
+/* ── Headings: h1 as gradient text with a ✨ (not the tests' and target pages', which carry meaning) ── */
+[data-design="vibe"] h1:not(.h1-test, .h1-target) {
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    background: var(--v-gradient-text);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+}
+
+/* the sparkle keeps its own colours: a colour emoji takes its opacity from the text colour, so not transparent */
+[data-design="vibe"] h1:not(.h1-test, .h1-target)::before {
+    content: '✨ ';
+    color: #000000;
+    -webkit-text-fill-color: #000000;
+}
+
+[data-design="vibe"] :is(.h1-test, .h1-target) {
+    font-weight: 800;
+    letter-spacing: -0.025em;
+}
+
+[data-design="vibe"] h2 {
+    color: var(--v-slate-100);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+[data-design="vibe"] h3 {
+    letter-spacing: -0.015em;
+}
+
+[data-design="vibe"] .page-subheadline {
+    color: #c4b5fd;
+    font-style: normal;
+}
+
+/* ── Glass boxes: big corners, a faint edge, a deep shadow ─────────────────────────────── */
+[data-design="vibe"] :is(.spoiler, .evaluation-container, .sim-controls-panel, .summary-container) {
+    background: var(--v-glass);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--v-edge);
+    border-radius: 1rem;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 10px 30px -12px var(--shadow-color);
+}
+
+[data-design="vibe"] .spoiler-summary::after {
+    color: #a78bfa;
+}
+
+[data-design="vibe"] .spoiler[open] > .spoiler-summary {
+    border-bottom-color: var(--v-edge);
+}
+
+/* the boxes that carry a meaning colour keep it, only rounder */
+[data-design="vibe"] :is(.learning-lamp, .info-box, .test-container, .test-result, .evaluation-result,
+        .glossary-lamp, .glossary-look, .glossary-write, .sim-canvas-container, .glossary-overlay-panel) {
+    border-radius: 1rem;
+}
+
+[data-design="vibe"] :is(.evaluation-option, .choice-option, .decision-option, .mark-segments) {
+    border-radius: 0.75rem;
+}
+
+[data-design="vibe"] .glossary-overlay-panel {
+    border-color: var(--v-edge);
+    box-shadow: 0 0 60px -15px var(--v-glow), 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+}
+
+[data-design="vibe"] .glossary-overlay-backdrop {
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+}
+
+/* decision cards lift and glow */
+[data-design="vibe"] .decision-option {
+    background: var(--v-glass);
+    border-color: var(--v-edge);
+}
+
+[data-design="vibe"] :is(.decision-option-learning, .decision-option-simulation):hover {
+    border-color: #a78bfa;
+    transform: translateY(-4px);
+    box-shadow: 0 20px 50px -15px var(--v-glow);
+}
+
+[data-design="vibe"] .decision-option h3 {
+    border-bottom-color: var(--v-edge);
+}
+
+/* ── Buttons: pills; the way on filled with the gradient, glowing ─────────────────────── */
+[data-design="vibe"] :is(.btn, a.btn, button.btn, .eval-btn, .decision-btn, .testtf-btn) {
+    border-radius: 999px;
+}
+
+[data-design="vibe"] :is(.btn, a.btn, button.btn) {
+    border-width: 1px;
+    box-shadow: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, filter 0.2s ease;
+}
+
+[data-design="vibe"] .btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 24px -10px var(--v-glow);
+}
+
+[data-design="vibe"] :is(.button-container > .btn:not(.btn-back, .btn-quiet), .btn-primary):not(:disabled) {
+    color: #ffffff;
+    background: var(--v-gradient);
+    border-color: transparent;
+    box-shadow: 0 10px 30px -8px var(--v-glow);
+}
+
+[data-design="vibe"] :is(.button-container > .btn:not(.btn-back, .btn-quiet), .btn-primary):hover:not(:disabled) {
+    color: #ffffff;
+    background: var(--v-gradient);
+    border-color: transparent;
+    filter: brightness(1.12) saturate(1.1);
+    box-shadow: 0 14px 36px -8px rgba(139, 92, 246, 0.65);
+}
+
+[data-design="vibe"] .btn:disabled {
+    color: var(--v-slate-400);
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.08);
+    opacity: 0.6;
+}
+
+[data-design="vibe"] .btn:focus-visible {
+    outline: 2px solid var(--uni-blau-3);
+    outline-offset: 3px;
+}
+
+/* Auswerten: the violet-400 control fill, glowing */
+[data-design="vibe"] .eval-btn:not(:disabled) {
+    box-shadow: 0 8px 24px -10px var(--v-glow);
+}

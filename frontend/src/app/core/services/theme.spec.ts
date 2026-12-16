@@ -62,6 +62,26 @@ describe('ThemeService', () => {
     }
   });
 
+  it('shows Vibe always dark, greyed out, and keeps the light wish for CVC', () => {
+    localStorage.setItem('theme', 'light');
+    const service = create();
+
+    service.setDesign('vibe');
+    expect(root.getAttribute('data-design')).toBe('vibe');
+    expect(root.getAttribute('data-theme')).toBe('dark');
+    expect(service.isDarkMode()).toBe(true);
+    expect(service.canToggleTheme()).toBe(false);
+    expect(service.themeToggleTitle()).toBe('Design Vibe hat nur einen dunklen Modus');
+
+    service.toggleTheme();                              // greyed out: does nothing
+    expect(localStorage.getItem('theme')).toBe('light');
+    expect(root.getAttribute('data-theme')).toBe('dark');
+
+    service.setDesign('cvc');
+    expect(root.hasAttribute('data-theme')).toBe(false);
+    expect(service.themeToggleTitle()).toBeNull();
+  });
+
   it('stores the toggle unprefixed, shared with the portal and the other module', () => {
     const service = create();
     service.toggleTheme();

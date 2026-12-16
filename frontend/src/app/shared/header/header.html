@@ -74,7 +74,7 @@
                     <app-side-dock placement="header"></app-side-dock>
                 </div>
             }
-            <!-- the design, shared with the portal and the other module; light/dark greyed out where the design has none -->
+            <!-- the design, shared with the portal and the other module; light/dark greyed out where the design has one mode only -->
             <div class="design-controls">
                 <select class="design-select" aria-label="Design" [value]="themeService.design().id" (change)="setDesign($event)">
                     @for (design of themeService.designs; track design.id) {
@@ -82,7 +82,7 @@
                     }
                 </select>
                 <button class="theme-toggle" (click)="toggleTheme()" [disabled]="!themeService.canToggleTheme()"
-                    [attr.title]="themeService.canToggleTheme() ? null : 'Design ' + themeService.design().label + ' hat keinen dunklen Modus'"
+                    [attr.title]="themeService.themeToggleTitle()"
                     [attr.aria-label]="themeService.isDarkMode() ? 'Switch to light mode' : 'Switch to dark mode'">
                     <img [src]="themeService.themeIconPath()" [alt]="themeService.isDarkMode() ? 'Dark mode' : 'Light mode'">
                 </button>

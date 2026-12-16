@@ -394,3 +394,56 @@
 :host-context([data-design="barbie"]) .nav-bar {
     --text-primary: var(--b-pink-deep);
 }
+
+/* ── Design Vibe (styles_design_vibe.css): dark glass; the line, markers and reached rows in light violet, the
+      current row filled with the gradient and glowing, rounder rows ── */
+:host-context([data-design="vibe"]) .nav-bar {
+    --text-primary: #c4b5fd;
+    background: rgba(7, 11, 26, 0.7);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+:host-context([data-design="vibe"]) .nav-row {
+    border-radius: 0.75rem;
+}
+
+:host-context([data-design="vibe"]) .sub-btn {
+    border-radius: 0.6rem;
+}
+
+:host-context([data-design="vibe"]) .nav-row--open {
+    background: rgba(255, 255, 255, 0.03);
+    border-color: rgba(167, 139, 250, 0.25);
+}
+
+:host-context([data-design="vibe"]) .nav-row--open:hover {
+    background: rgba(139, 92, 246, 0.14);
+    border-color: #a78bfa;
+}
+
+:host-context([data-design="vibe"]) .nav-row--active,
+:host-context([data-design="vibe"]) .nav-row--active:hover {
+    background: var(--v-gradient);
+    border-color: transparent;
+    color: #ffffff;
+    box-shadow: 0 8px 24px -10px var(--v-glow);
+}
+
+:host-context([data-design="vibe"]) .nav-row--active .nav-marker {
+    box-shadow: 0 0 0 3px var(--row-edge), 0 0 14px rgba(167, 139, 250, 0.7);
+}
+
+:host-context([data-design="vibe"]) .sub-btn--open:hover {
+    background: rgba(139, 92, 246, 0.18);
+    color: var(--v-slate-100);
+}
+
+:host-context([data-design="vibe"]) .sub-btn--active,
+:host-context([data-design="vibe"]) .sub-btn--active:hover,
+:host-context([data-design="vibe"]) .sub-btn--active:active {
+    border-color: #a78bfa;
+    background: rgba(139, 92, 246, 0.12);
+    color: var(--v-slate-100);
+}

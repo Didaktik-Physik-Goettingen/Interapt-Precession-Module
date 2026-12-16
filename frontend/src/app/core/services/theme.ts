@@ -6,7 +6,8 @@ import { isPlatformBrowser, DOCUMENT } from '@angular/common';
    storage-prefix.ts): they are the student's, not the module's.
 
    <html data-design="m">   the chosen design; none = CVC, so CSS written for CVC needs no selector
-   <html data-theme="dark"> dark mode, only where the design has one
+   <html data-theme="dark"> dark mode, where the design has one: on the student's wish (dark: true) or always
+                            (onlyDark: true, Vibe), so the dark rules written for CVC serve that design too
 
    'theme' keeps the student's own light/dark wish also while a design without dark mode is active: switching back
    to CVC brings dark back. To add a design: one entry here and in the portal's design.js, one stylesheet
@@ -15,7 +16,8 @@ import { isPlatformBrowser, DOCUMENT } from '@angular/common';
 export interface Design {
     id: string;
     label: string;      // short: the select sits in the phone header
-    dark: boolean;      // has a dark mode
+    dark: boolean;      // has a dark mode the student can switch
+    onlyDark?: boolean; // is always dark (the toggle greyed out, the student's wish kept for CVC)
 }
 
 export const DESIGNS: readonly Design[] = [
@@ -23,6 +25,7 @@ export const DESIGNS: readonly Design[] = [
     { id: 'm',   label: 'M',   dark: false },
     { id: 'classic', label: 'Classic', dark: false },
     { id: 'barbie', label: 'Barbie', dark: false },
+    { id: 'vibe', label: 'Vibe', dark: false, onlyDark: true },
 ];
 
 export const DEFAULT_DESIGN = 'cvc';
@@ -38,9 +41,12 @@ export class ThemeService {
 
     readonly designs = DESIGNS;
     readonly design = computed(() => DESIGNS.find(d => d.id === this.designId())!);
-    /** dark mode as shown: the student's wish, where the design has one */
-    readonly isDarkMode = computed(() => this.darkWish() && this.design().dark);
+    /** dark mode as shown: always in a dark-only design, else the student's wish where the design has one */
+    readonly isDarkMode = computed(() => !!this.design().onlyDark || (this.darkWish() && this.design().dark));
     readonly canToggleTheme = computed(() => this.design().dark);
+    /** the greyed-out toggle says why */
+    readonly themeToggleTitle = computed(() => this.canToggleTheme() ? null
+        : 'Design ' + this.design().label + (this.design().onlyDark ? ' hat nur einen dunklen Modus' : ' hat keinen dunklen Modus'));
     readonly themeIconPath = computed(() =>
         this.isDarkMode() ? 'assets/icons/moon.svg' : 'assets/icons/sun.svg'
     );
