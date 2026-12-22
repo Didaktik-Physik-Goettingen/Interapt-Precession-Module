@@ -201,7 +201,8 @@ describe('learning-question data', () => {
         expect(p5Questions.question2.question).toContain('ohne überlagerte Nutation');
         expect(p5Questions.question4.question).toContain('flachere Gerade');
         expect(p5Questions.question4.options.map(o => o.label).join(' ')).not.toContain('m_z g r');
-        expect(p6Questions.question3.question).toContain('zurückgesetzte');
+        expect(p6Questions.question3.question).toContain('setzen ihn dazwischen zurück');
+        expect(p6Questions.question3.question).toContain('Nutation');
         expect(p7Questions.question4.answerFeedback!['answer1']).not.toEqual(p7Questions.question4.answerFeedback!['answer2']);
         expect(Math.PI / 12).toBeCloseTo(0.26, 2);
         expect(0.2 / (10 * 2) * 100).toBe(1);

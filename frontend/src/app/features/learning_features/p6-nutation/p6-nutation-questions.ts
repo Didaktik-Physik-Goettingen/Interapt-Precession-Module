@@ -102,32 +102,32 @@ export const question2: MultipleChoiceQuestion = {
 
 export const question3: SingleChoiceQuestion = {
     "questionId": "p6-nutation-3-drehzahl",
-    "question": "Vergleichen Sie zwei frisch zurückgesetzte Läufe des ausbalancierten Kreisels: gleicher Startwinkel, keine Reibung und je ein gleich starker Stoß aus derselben Ausgangsbewegung. Im zweiten Lauf ist die Winkelgeschwindigkeit $\\omega_R$ höher. Was beobachten Sie im Bereich des schnellen Kreisels?",
+    "question": "Sie stoßen den ausbalancierten Kreisel zweimal gleich stark an und setzen ihn dazwischen zurück. Beim zweiten Mal ist die Winkelgeschwindigkeit $\\omega_R$ des Rades höher. Wie verändert sich die Nutation?",
     "options": [
         {
             "value": "answer1",
-            "label": "Sie wird schneller, und die Achse weicht weniger weit aus."
+            "label": "Ein Umlauf der Figurenachse dauert kürzer, und der Nutationskegel ist enger."
         },
         {
             "value": "answer2",
-            "label": "Sie wird langsamer, und die Achse weicht weiter aus."
+            "label": "Ein Umlauf der Figurenachse dauert länger, und der Nutationskegel ist weiter."
         },
         {
             "value": "answer3",
-            "label": "Sie wird schneller, und die Achse weicht weiter aus."
+            "label": "Ein Umlauf der Figurenachse dauert kürzer, und der Nutationskegel ist weiter."
         },
         {
             "value": "answer4",
-            "label": "Sie bleibt unverändert, weil der Stoß gleich ist."
+            "label": "Umlaufzeit und Nutationskegel bleiben gleich, weil der Stoß gleich stark ist."
         }
     ],
     "correctAnswer": "answer1",
     "containerId": "question3-container",
-    "successMessage": "Bei höherem $\\omega_R$ nutiert der Kreisel schneller und der Nutationskegel ist bei diesem kontrollierten Vergleich enger. Derselbe zusätzliche Querimpuls ist gegenüber dem größeren axialen Drehimpuls kleiner. Die genaue Bedeutung der Steigung von $\\omega_N$ gegen $\\omega_R$ untersuchen Sie in der Auswertung.",
-    "incorrectMessage": "Vergleichen Sie bei getrennten, zurückgesetzten Läufen zunächst die Umlaufzeit der Figurenachse und dann die Weite ihres Kegels.",
+    "successMessage": "Bei höherem $\\omega_R$ dauert ein Umlauf kürzer, und der Nutationskegel ist enger: Derselbe Stoß ändert die Richtung des größeren Drehimpulses $\\vec{L}$ weniger stark. Die genaue Bedeutung der Steigung von $\\omega_N$ gegen $\\omega_R$ untersuchen Sie in der Auswertung.",
+    "incorrectMessage": "Vergleichen Sie zunächst die Umlaufzeit der Figurenachse und dann die Weite des Nutationskegels. Setzen Sie den Kreisel vor jedem Stoß zurück.",
     "answerFeedback": {
-        "answer2": "Vergleichen Sie die Zeit für einen Umlauf der Figurenachse in den beiden zurückgesetzten Läufen. Untersuchen Sie getrennt davon das Verhältnis des gleichen zusätzlichen Querimpulses zum axialen Drehimpuls.",
-        "answer3": "Betrachten Sie die Weite des Kegels getrennt von seiner Umlaufzeit. Wie verändert sich das Verhältnis des gleichen Querimpulses zu $L\\approx I\\omega_R$, wenn $\\omega_R$ zunimmt?",
-        "answer4": "Der zusätzliche Querimpuls ist gleich, der schon vorhandene axiale Drehimpuls dagegen nicht. Prüfen Sie in der Simulation sowohl die Umlaufzeit als auch die Kegelweite."
+        "answer2": "Vergleichen Sie in der Simulation die Zeit für einen Umlauf der Figurenachse bei beiden Winkelgeschwindigkeiten. Überlegen Sie getrennt davon: Wie stark ändert derselbe Stoß die Richtung eines größeren Drehimpulses $\\vec{L}$?",
+        "answer3": "Betrachten Sie die Weite des Nutationskegels getrennt von der Umlaufzeit. Der Drehimpuls $L\\approx I\\omega_R$ wächst mit $\\omega_R$. Wie stark ändert derselbe Stoß dann noch seine Richtung?",
+        "answer4": "Der Stoß ist gleich, der schon vorhandene Drehimpuls $\\vec{L}$ dagegen nicht. Prüfen Sie in der Simulation sowohl die Umlaufzeit als auch die Weite des Nutationskegels."
     }
 };
