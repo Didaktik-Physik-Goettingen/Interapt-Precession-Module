@@ -74,7 +74,7 @@ export class Session {
     loginUrl(): string {
         const path = `login/?next=${MODULE_NAME}`;
         if (!this.isBrowser) return `../${path}`;
-        return window.location.port === '4200' ? `http://localhost:8000/${path}` : new URL(`../${path}`, document.baseURI).href;
+        return window.location.hostname === 'localhost' ? `http://localhost:8000/${path}` : new URL(`../${path}`, document.baseURI).href;
     }
 
 
