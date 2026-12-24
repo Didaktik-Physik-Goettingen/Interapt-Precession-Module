@@ -58,7 +58,7 @@ Versuch 4 *Kreiselpräzession* (Grundpraktikum Experimentalphysik I). In the lab
 
 ### Learning path
 
-Chapters as the nav shows them: 1 = `p1`, 2 = `p2` + `p3`, 3 = `p4` with the sub-chapters `p5` and `p6`, stopwatch = `p7`, globe = `p8`. The numbers below are the routes.
+Chapters as the nav shows them: 1 = `p1`, 2 = `p2` + `p3`, 3 = `p4` with the sub-chapters `p5` and `p6`, stopwatch = `p7`, magnifier = `p8`. The numbers below are the routes.
 
 | # | Route | Content | Sim |
 |---|---|---|---|

@@ -237,7 +237,7 @@ export const PAGE_REGISTRY: PageDefinition[] = [
     // ── Messstrategie ────────────────────────────────────────────────────
     {
         route: '/learning/p7-measurement', page: 1,
-        title: 'Messstrategie und Fehlerquellen', subtitle: 'Reibung',
+        title: 'Messstrategie', subtitle: 'Reibung',
         blocks: [
             { type: 'text', html: p7Content.measureText1a },
             { type: 'question', questionId: 'p7-measurement-1-tr-vorher-nachher' },
@@ -247,7 +247,7 @@ export const PAGE_REGISTRY: PageDefinition[] = [
     },
     {
         route: '/learning/p7-measurement', page: 2,
-        title: 'Messstrategie und Fehlerquellen', subtitle: 'Die Präzession sauber starten',
+        title: 'Messstrategie', subtitle: 'Die Präzession sauber starten',
         blocks: [
             { type: 'text',  html: p7Content.measureText2a },
             { type: 'image', src: 'assets/images/p7_measurement/achsenbahn.svg',
@@ -258,7 +258,7 @@ export const PAGE_REGISTRY: PageDefinition[] = [
     },
     {
         route: '/learning/p7-measurement', page: 3,
-        title: 'Messstrategie und Fehlerquellen', subtitle: 'Weitere Fehlerquellen',
+        title: 'Messstrategie', subtitle: 'Weitere Fehlerquellen',
         blocks: [
             { type: 'text', html: p7Content.measureText3a },
             { type: 'question', questionId: 'p7-measurement-4-fehlerquellen' },
@@ -267,7 +267,7 @@ export const PAGE_REGISTRY: PageDefinition[] = [
     },
     {
         route: '/learning/p7-measurement', page: 4,
-        title: 'Messstrategie und Fehlerquellen', subtitle: 'Freies Experimentieren',
+        title: 'Messstrategie', subtitle: 'Freies Experimentieren',
         blocks: [
             { type: 'text', html: p7Content.measureText4a },
         ],

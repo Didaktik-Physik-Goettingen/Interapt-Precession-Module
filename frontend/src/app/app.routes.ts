@@ -34,7 +34,7 @@ export const routes: Routes = [
     { path: 'learning/p4-gyroscope',       component: P4Gyroscope,         title: 'Der Kreisel' },
     { path: 'learning/p5-precession',      component: P5Precession,        title: 'Präzession' },
     { path: 'learning/p6-nutation',        component: P6Nutation,          title: 'Nutation' },
-    { path: 'learning/p7-measurement',     component: P7Measurement,       title: 'Messstrategie und Fehlerquellen' },
+    { path: 'learning/p7-measurement',     component: P7Measurement,       title: 'Messstrategie' },
     { path: 'learning/p8-deepening',       component: P8Deepening,         title: 'Vertiefung' },
 
     // target pages

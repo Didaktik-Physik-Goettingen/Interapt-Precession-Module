@@ -71,7 +71,7 @@ export class SummaryService {
         'p4-gyroscope-module':                  '[3] Der Kreisel',
         'p5-precession-module':                 '[3] Der Kreisel: Präzession',
         'p6-nutation-module':                   '[3] Der Kreisel: Nutation',
-        'p7-measurement-module':                'Messstrategie und Fehlerquellen',
+        'p7-measurement-module':                'Messstrategie',
         'p8-deepening-module':                  'Vertiefung',
     };
 
@@ -102,7 +102,7 @@ export class SummaryService {
         '/learning/p4-gyroscope':                                       '[3] Der Kreisel',
         '/learning/p5-precession':                                      '[3] Der Kreisel: Präzession',
         '/learning/p6-nutation':                                        '[3] Der Kreisel: Nutation',
-        '/learning/p7-measurement':                                     'Messstrategie und Fehlerquellen',
+        '/learning/p7-measurement':                                     'Messstrategie',
         '/learning/p8-deepening':                                       'Vertiefung',
 
         '/target/tar-precession':                                       '[Tar] Abschluss Kreiselpräzession',

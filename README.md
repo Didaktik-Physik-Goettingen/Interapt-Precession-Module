@@ -184,7 +184,7 @@ Conventions: routes `learning/p<n>-<name>`, tracking IDs `p<n>-<name>-module`, q
 
 ### Learning Path
 
-One linear path of five chapters on eight routes, followed by the target page. The nav shows: 1 Einstieg (`p1`), 2 Grundlagen der Rotation (`p2` + `p3`, sub-pages 1–5), 3 Der Kreisel (`p4`) with the sub-chapters Präzession (`p5`) and Nutation (`p6`), Messstrategie (`p7`) with a stopwatch and Vertiefung (`p8`) with a globe instead of a number. Questions are retryable and tracked. In the nav-bar every page already visited can be opened again (`core/services/visited-pages.ts`, also from the saved progress of a registered user); dev mode opens all.
+One linear path of five chapters on eight routes, followed by the target page. The nav shows: 1 Einstieg (`p1`), 2 Grundlagen der Rotation (`p2` + `p3`, sub-pages 1–5), 3 Der Kreisel (`p4`) with the sub-chapters Präzession (`p5`) and Nutation (`p6`), Messstrategie (`p7`) with a stopwatch and Vertiefung (`p8`) with a magnifier instead of a number. Questions are retryable and tracked. In the nav-bar every page already visited can be opened again (`core/services/visited-pages.ts`, also from the saved progress of a registered user); dev mode opens all.
 
 - **p1-setup** → `/learning/p1-setup` — Einstieg: Versuchsaufbau (3 pages; page 1 embeds the Lehrportal's video from YouTube)
 
@@ -258,7 +258,7 @@ One linear path of five chapters on eight routes, followed by the target page. T
 
 </details>
 
-- **p7-measurement** → `/learning/p7-measurement` — Messstrategie und Fehlerquellen (4 pages; page 4 is the free simulation `free-lab`)
+- **p7-measurement** → `/learning/p7-measurement` — Messstrategie (4 pages; page 4 is the free simulation `free-lab`)
 
 <details>
 <summary>Questions (4)</summary>

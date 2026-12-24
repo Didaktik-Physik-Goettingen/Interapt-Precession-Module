@@ -71,7 +71,7 @@ export const SEGMENTS: SegmentDef[] = [
     },
     {
         id: 'p8-deepening', label: 'Vertiefung',
-        icon: 'M8 1.5a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13zM8 2.8a5.2 5.2 0 1 1 0 10.4a5.2 5.2 0 1 1 0-10.4zM8 2.8a2.7 5.2 0 1 0 0 10.4a2.7 5.2 0 1 0 0-10.4zM8 2.8a1.4 5.2 0 1 1 0 10.4a1.4 5.2 0 1 1 0-10.4zM2.8 7.35v1.3h10.4v-1.3z',
+        icon: 'M7 1.5a5.5 5.5 0 1 0 0 11A5.5 5.5 0 0 0 7 1.5zm0 1.6a3.9 3.9 0 1 1 0 7.8 3.9 3.9 0 0 1 0-7.8zM10 11.1l3.8 3.8 1.1-1.1-3.8-3.8z',
         subpages: [
             { label: '(1/3) - Die Erde als Kreisel', route: '/learning/p8-deepening', queryParams: { page: '1' } },
             { label: '(2/3) - Der wandernde Himmelspol', route: '/learning/p8-deepening', queryParams: { page: '2' } },
