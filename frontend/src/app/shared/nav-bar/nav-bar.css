@@ -296,8 +296,8 @@
     }
 }
 
-/* ── Design M (styles_design_m.css): the line, markers and open rows in navy instead of the text colour; the
-      current row as M's chosen filter: a light fill with a navy edge on the left, not an inverted block ── */
+/* ── Design Uni (styles_design_m.css): the line, markers and open rows in navy instead of the text colour; the
+      current row as Uni's chosen filter: a light fill with a navy edge on the left, not an inverted block ── */
 :host-context([data-design="m"]) .nav-bar {
     --text-primary: var(--m-blau);
 }
@@ -307,7 +307,7 @@
 }
 
 :host-context([data-design="m"]) .nav-row--open:hover {
-    background: #f5f6f8;
+    background: var(--m-grau);
     border-color: transparent;
 }
 

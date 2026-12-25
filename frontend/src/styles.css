@@ -90,7 +90,7 @@
     --header-lines-height: 12px;
 
     /* the design's shape (styles_design_m.css sets other values): corners are capped at --radius-max, so CVC's
-       min(8px, …) stays 8px and M's are all 2px; circles (50%) and pills are not capped */
+       min(8px, …) stays 8px and Uni's are all 2px; circles (50%) and pills are not capped */
     --radius-max: 999px;
     --font-body: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     --line-height-body: 2;

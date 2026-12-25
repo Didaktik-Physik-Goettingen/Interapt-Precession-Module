@@ -43,8 +43,9 @@
                     <span></span><span></span><span></span>
                 </button>
             }
-            <!-- design M: the university's logo instead of the module icon (styles_design_m.css) -->
-            <img class="header-logo" src="assets/logo-goettingen.png" width="280" height="50" alt="Georg-August-Universität Göttingen">
+            <!-- design Uni: the university's logo instead of the module icon (styles_design_m.css), its negative version in dark mode -->
+            <img class="header-logo header-logo--positiv" src="assets/logo-goettingen.png" width="280" height="50" alt="Georg-August-Universität Göttingen">
+            <img class="header-logo header-logo--negativ" src="assets/logo-goettingen-negativ.png" width="280" height="50" alt="Georg-August-Universität Göttingen">
             <img class="header-icon" src="assets/icons/precession_icon.svg" alt="">
             <div class="header-title">
                 <span [class.header-title--clickable]="devMode.isEnabled" (click)="devMode.isEnabled && router.navigate(['/'])">Kreisel&shy;präzession
@@ -90,7 +91,7 @@
         </div>
     </header>
     
-    <!-- design M: the breadcrumb band below the header (hidden in CVC) -->
+    <!-- design Uni: the breadcrumb band below the header (hidden in CVC) -->
     <nav class="band" aria-label="Brotkrumen">
         <div class="brotkrumen">
             <a href="http://www.praktikum.physik.uni-goettingen.de/">Physikalisches Praktikum</a>

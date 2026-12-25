@@ -38,12 +38,13 @@ describe('ThemeService', () => {
     localStorage.setItem('theme', 'dark');
     const service = create();
 
-    service.setDesign('m');
-    expect(root.getAttribute('data-design')).toBe('m');
+    service.setDesign('classic');
+    expect(root.getAttribute('data-design')).toBe('classic');
     expect(root.hasAttribute('data-theme')).toBe(false);
     expect(service.isDarkMode()).toBe(false);
     expect(service.canToggleTheme()).toBe(false);
-    expect(localStorage.getItem('design')).toBe('m');
+    expect(service.themeToggleTitle()).toBe('Design Classic hat keinen dunklen Modus');
+    expect(localStorage.getItem('design')).toBe('classic');
 
     service.toggleTheme();                              // greyed out: does nothing
     expect(localStorage.getItem('theme')).toBe('dark');
@@ -53,7 +54,23 @@ describe('ThemeService', () => {
     expect(root.getAttribute('data-theme')).toBe('dark');
   });
 
-  it('knows Classic and Barbie, light only like M', () => {
+  it('shows Uni light or dark, on the same wish as CVC', () => {
+    localStorage.setItem('design', 'm');
+    const service = create();
+    expect(service.design().label).toBe('Uni');
+    expect(root.getAttribute('data-design')).toBe('m');
+    expect(root.hasAttribute('data-theme')).toBe(false);
+    expect(service.canToggleTheme()).toBe(true);
+
+    service.toggleTheme();
+    expect(root.getAttribute('data-theme')).toBe('dark');
+    expect(localStorage.getItem('theme')).toBe('dark');
+
+    service.setDesign('cvc');
+    expect(service.isDarkMode()).toBe(true);
+  });
+
+  it('knows Classic and Barbie, light only', () => {
     const service = create();
     for (const id of ['classic', 'barbie']) {
       service.setDesign(id);

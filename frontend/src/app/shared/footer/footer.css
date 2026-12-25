@@ -72,11 +72,15 @@ footer.visible {
     }
 }
 
-/* ── Design M (styles_design_m.css): navy, white text ── */
+/* ── Design Uni (styles_design_m.css): navy, white text; dark: light blue, navy text ── */
 :host-context([data-design="m"]) footer {
-    color: #ffffff;
+    color: var(--m-fuss-text);
     border-top: none;
     padding-block: 1rem;
+}
+
+:host-context([data-design="m"]) .footer-link:focus-visible {
+    outline-color: var(--m-fuss-text);
 }
 
 /* ── Design Classic (styles_design_classic.css): a grooved rule above plain text, the link blue ── */

@@ -143,7 +143,8 @@
     border-radius: min(8px, var(--radius-max));
 }
 
-/* ── Design M (styles_design_m.css): the header is white, so the icons are navy and the badge inverted ── */
+/* ── Design Uni (styles_design_m.css): the header is the page's colour, so the icons are navy (light blue in
+      dark mode) and the badge inverted ── */
 :host-context([data-design="m"]) .dock--header .dock-btn {
     color: var(--m-blau);
     border-color: var(--m-linie-stark);
@@ -155,8 +156,8 @@
 }
 
 :host-context([data-design="m"]) .dock--header .dock-count {
-    color: #ffffff;
-    background: var(--m-blau);
+    color: var(--m-fuellung-text);
+    background: var(--m-fuellung);
 }
 
 /* ── Design Classic (styles_design_classic.css): black icons, no boxes ── */

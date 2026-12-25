@@ -1,7 +1,8 @@
-/* Design M (working name): the university's look, from the portal's M landing page (index-m.html there).
+/* Design Uni (id "m", its working name until 2026-12-25): the university's look, from the portal's Uni landing
+   page (index-m.html there).
    White surfaces, navy headings and the way on, dark grey text, Arial at 16 px, left-aligned text, hairlines,
-   2 px corners, no shadows on boxes and buttons, a navy footer. Light only: ThemeService never sets
-   data-theme="dark" with it.
+   2 px corners, no shadows on boxes and buttons, a navy footer. Dark: the same page on a dark blue-grey, with light
+   blue for navy; the colours and their reasons are the portal's (assets/design-m.css there).
 
    Everything here is under [data-design="m"], so CVC is untouched. Most of the design is tokens: styles.css reads
    them, and component CSS reads them too. Where a component needs more, its own CSS has a
@@ -9,14 +10,24 @@
    Kept in sync with the Pohl module (design_notes.md, section 8). */
 
 [data-design="m"] {
-    --m-blau: #13306a;
-    --m-blau-hover: #0d2450;
+    --m-seite: #ffffff;
+    --m-blau: #13306a;               /* navy as text and edge: headings, links, outlined buttons */
+    --m-fuellung: #13306a;           /* the way on: fill, its hover (also a link's) and the text on it */
+    --m-fuellung-hover: #005f9b;     /* the logo's blue: 1.9:1 against navy, white on it 6.8:1 */
+    --m-fuellung-text: #ffffff;
+    --m-kopflinie: #13306a;
     --m-text: #25282d;
     --m-leise: #5d626a;
     --m-linie: #dfe2e6;
     --m-linie-stark: #bfc5cd;
+    --m-trenner: #92969b;
     --m-auswahl: #eef2f7;
+    --m-auswahl-hover: #e3e9f2;
+    --m-grau: #f5f6f8;
+    --m-knopf-hover: #dee2ea;        /* outlined buttons, as CVC's: 1.3:1 against the rest state */
     --m-fokus: #2773b7;
+    --m-fuss: #13306a;
+    --m-fuss-text: #ffffff;
 
     /* shape */
     --radius-max: 2px;
@@ -26,11 +37,11 @@
     --header-lines-height: 0px;      /* no stripes: the sticky nav starts at the top */
 
     /* surfaces: one white page, the nav set apart by a hairline only */
-    --bg-primary: #ffffff;
-    --bg-secondary: #ffffff;
-    --bg-main: #ffffff;
-    --card-bg: #ffffff;
-    --bg-footer: var(--m-blau);
+    --bg-primary: var(--m-seite);
+    --bg-secondary: var(--m-seite);
+    --bg-main: var(--m-seite);
+    --card-bg: var(--m-seite);
+    --bg-footer: var(--m-fuss);
     --border-color: var(--m-linie);
     --border-soft: var(--m-linie);
     --shadow-color: transparent;
@@ -39,26 +50,57 @@
     --text-secondary: var(--m-blau);
     --text-muted: var(--m-leise);
 
-    --surface-option: #f5f6f8;
+    --surface-option: var(--m-grau);
     --surface-option-hover: var(--m-auswahl);
     --surface-info: var(--m-auswahl);
-    --surface-info-hover: #e3e9f2;
-    --quiet-fill-hover: #f5f6f8;
+    --surface-info-hover: var(--m-auswahl-hover);
+    --quiet-fill-hover: var(--m-grau);
 
-    --button-color: #ffffff;
-    --button-color-hover: var(--m-auswahl);
+    --button-color: var(--m-seite);
+    --button-color-hover: var(--m-knopf-hover);
     --button-border-color: var(--m-blau);
     --button-text-color: var(--m-blau);
     --button-text-color-hover: var(--m-blau);
-    --control-fill: var(--m-blau);
+    --control-fill: var(--m-fuellung);
+    --control-text: var(--m-fuellung-text);
     --switch-on: var(--m-blau);
 
     --glossary-link-color: var(--m-blau);
-    --glossary-link-color-hover: var(--m-blau-hover);
+    --glossary-link-color-hover: var(--m-fuellung-hover);
     --row-edge: var(--m-linie-stark);
     --nav-locked: var(--m-leise);
 
     font-size: 100%;
+}
+
+/* Dark. On screen only: paper stays white (styles_summary.css's print rules, which this selector would outweigh).
+   What isn't named here (right/wrong, marks, tests, targets, formulas) keeps CVC's dark values from styles.css. */
+@media screen {
+    [data-design="m"][data-theme="dark"] {
+        --m-seite: #0f1726;
+        --m-blau: #9cc0ee;               /* 9.6:1 on the page */
+        --m-fuellung: #9cc0ee;           /* navy on the dark page would be 1.4:1 */
+        --m-fuellung-hover: #e3eefb;     /* 1.6:1 against the rest state */
+        --m-fuellung-text: #13306a;      /* 6.8:1 on the fill */
+        --m-kopflinie: rgb(80, 165, 210);
+        --m-text: #e4e8ef;
+        --m-leise: #a3adbd;
+        --m-linie: #2a3548;
+        --m-linie-stark: #566379;
+        --m-trenner: #7c879a;
+        --m-auswahl: #1c2940;
+        --m-auswahl-hover: #26354f;
+        --m-grau: #172136;
+        --m-knopf-hover: #2b3a54;        /* 1.6:1 against the rest state */
+        --m-fokus: #6fb0ee;
+        --m-fuss: #9cc0ee;
+        --m-fuss-text: #13306a;
+
+        --switch-on: var(--uni-blau-3);  /* its knob is white: too close to the light blue */
+        --nav-locked: #7f8a9e;           /* 5.2:1: a clear step below the open rows */
+
+        color-scheme: dark;
+    }
 }
 
 [data-design="m"] body {
@@ -100,7 +142,7 @@
 
 :where([data-design="m"]) a:hover,
 [data-design="m"] a.glossary-link:hover {
-    color: var(--m-blau-hover);
+    color: var(--m-fuellung-hover);
     border-bottom: none;
 }
 
@@ -124,22 +166,22 @@
 
 [data-design="m"] .button-container > .btn:not(.btn-back):not(:disabled),
 [data-design="m"] .btn-primary:not(:disabled) {
-    color: #ffffff;
-    background: var(--m-blau);
-    border-color: var(--m-blau);
+    color: var(--m-fuellung-text);
+    background: var(--m-fuellung);
+    border-color: var(--m-fuellung);
 }
 
 [data-design="m"] .button-container > .btn:not(.btn-back):hover:not(:disabled),
 [data-design="m"] .btn-primary:hover:not(:disabled) {
-    color: #ffffff;
-    background: var(--m-blau-hover);
-    border-color: var(--m-blau-hover);
+    color: var(--m-fuellung-text);
+    background: var(--m-fuellung-hover);
+    border-color: var(--m-fuellung-hover);
 }
 
 /* greyed out, never hidden: a quiet grey instead of CVC's half-transparent block */
 [data-design="m"] .btn:disabled {
     color: var(--m-leise);
-    background: #f5f6f8;
+    background: var(--m-grau);
     border-color: var(--m-linie);
     opacity: 1;
 }

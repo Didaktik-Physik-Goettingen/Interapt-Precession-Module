@@ -9,8 +9,8 @@ import { isPlatformBrowser, DOCUMENT } from '@angular/common';
    <html data-theme="dark"> dark mode, where the design has one: on the student's wish (dark: true) or always
                             (onlyDark: true, Vibe), so the dark rules written for CVC serve that design too
 
-   'theme' keeps the student's own light/dark wish also while a design without dark mode is active: switching back
-   to CVC brings dark back. To add a design: one entry here and in the portal's design.js, one stylesheet
+   'theme' keeps the student's own light/dark wish also while a design without a choice is active: switching back
+   to CVC or Uni brings dark back. To add a design: one entry here and in the portal's design.js, one stylesheet
    (styles_design_<id>.css, listed in angular.json), and the id in index.html's script, which sets both attributes
    before the first paint. */
 export interface Design {
@@ -22,7 +22,7 @@ export interface Design {
 
 export const DESIGNS: readonly Design[] = [
     { id: 'cvc', label: 'CVC', dark: true },
-    { id: 'm',   label: 'M',   dark: false },
+    { id: 'm',   label: 'Uni', dark: true },       // the id is its working name: students have it stored
     { id: 'classic', label: 'Classic', dark: false },
     { id: 'barbie', label: 'Barbie', dark: false },
     { id: 'vibe', label: 'Vibe', dark: false, onlyDark: true },

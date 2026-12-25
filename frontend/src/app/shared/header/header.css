@@ -91,7 +91,7 @@ header {
     gap: 0.4rem;
 }
 
-/* a fixed width that fits the shown CVC or M, so the header's spacing doesn't depend on the longest option
+/* a fixed width that fits the shown CVC or Uni, so the header's spacing doesn't depend on the longest option
    (the open list shows every name in full); Classic reverts it and reserves its own room, see below */
 .design-select {
     width: 3.5rem;
@@ -117,7 +117,7 @@ header {
     outline-offset: 2px;
 }
 
-/* parts of design M (styles_design_m.css shows them) */
+/* parts of design Uni (styles_design_m.css shows them) */
 .header-logo,
 .band {
     display: none;
@@ -337,13 +337,13 @@ header {
     background: var(--button-color-hover);
 }
 
-/* ── Design M (styles_design_m.css): a white header with the university's logo, a 3 px navy rule above it,
-      the breadcrumb band below; no stripes. Compacter than the M landing page's, a learning page needs the height. ── */
+/* ── Design Uni (styles_design_m.css): a white header with the university's logo, a 3 px navy rule above it,
+      the breadcrumb band below; no stripes. Compacter than Uni's landing page, a learning page needs the height. ── */
 :host-context([data-design="m"]) header {
     padding: 0.6rem 1.5rem;
     color: var(--m-blau);
-    background: #ffffff;
-    border-top: 3px solid var(--m-blau);
+    background: var(--m-seite);
+    border-top: 3px solid var(--m-kopflinie);
 }
 
 :host-context([data-design="m"]) .header-content {
@@ -355,6 +355,16 @@ header {
     width: auto;
     height: 40px;
     margin-right: 0.6rem;
+}
+
+/* dark: the logo's official negative version */
+:host-context([data-design="m"]) .header-logo--negativ,
+:host-context([data-design="m"][data-theme="dark"]) .header-logo--positiv {
+    display: none;
+}
+
+:host-context([data-design="m"][data-theme="dark"]) .header-logo--negativ {
+    display: block;
 }
 
 :host-context([data-design="m"]) .header-icon {
@@ -380,13 +390,17 @@ header {
 
 :host-context([data-design="m"]) .design-select {
     color: var(--m-blau);
-    background: #ffffff;
+    background: var(--m-seite);
     border-color: var(--m-linie-stark);
 }
 
 /* the icon is drawn white on CVC's navy; on white it keeps its own dark lines */
 :host-context([data-design="m"]) .theme-toggle img {
     filter: none;
+}
+
+:host-context([data-design="m"][data-theme="dark"]) .theme-toggle img {
+    filter: brightness(0) invert(1);
 }
 
 :host-context([data-design="m"]) .menu-toggle {
@@ -427,7 +441,7 @@ header {
 }
 
 :host-context([data-design="m"]) .trenner {
-    color: #92969b;
+    color: var(--m-trenner);
 }
 
 :host-context([data-design="m"]) .session-dialog {

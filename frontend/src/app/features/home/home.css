@@ -132,7 +132,7 @@ a.path-card:focus-visible {
     color: var(--text-secondary);
 }
 
-/* ── Design M (styles_design_m.css): the path card's accent is the design's navy, not CVC's light blue ── */
+/* ── Design Uni (styles_design_m.css): the path card's accent is the design's navy, not CVC's light blue ── */
 :host-context([data-design="m"]) .home-paths {
     --path-accent: var(--m-blau);
 }
